@@ -25,7 +25,7 @@ ADD = [dict(op="add_node",node=n) for n in PAIR]
 LINK = dict(op="add_edge",edge=dict(id="signal",from_node="a:right",to_node="b:left"))
 TOOLS = ["init_manifest","audit_revision","preflight_submission","studio_catalog",
          "studio_create_session","studio_edit_scene","studio_lint_scene","studio_history",
-         "studio_export_bundle"]
+         "studio_export_bundle","canvas_search_icons","canvas_create_project","canvas_edit_project"]
 
 
 class VisualTests(unittest.TestCase):
@@ -392,3 +392,117 @@ class WebTests(Local):
         self.assertIn("panels",json.loads(files["manifest.json"]))
         self.assertTrue(files["attribution_draft.md"])
         self.assertEqual(json.loads(files["preflight.json"])["summary"]["inspection_error"],0)
+
+
+class CanvasBridgeTests(Local):
+    def setUp(self):
+        super().setUp()
+        from fig_audit import biofig_bridge
+        self.bridge = biofig_bridge
+        self.path = self.work / "panel.biofig.json"
+
+    def edit(self, *ops):
+        return self.bridge.canvas_edit_project(self.path, list(ops))
+
+    def test_search_both_sources_and_version_filters(self):
+        search = self.bridge.canvas_search_icons
+        self.assertEqual(search()["total"], 2817)
+        self.assertEqual(search(license="CC0")["total"], 478)
+        self.assertEqual(search(license="CC BY 3.0")["total"], 1375)
+        self.assertEqual(search(license="cc-by-4.0")["total"], 883)
+        self.assertEqual(search(license="CC BY")["total"], 2258)
+        # The Chinese alias also matches "immunoglobulin" and "antibodies".
+        self.assertEqual(search("抗体")["total"], 32)
+        hits = lambda term: {i["id"] for i in search(term, limit=100)["icons"]}
+        self.assertTrue(hits("antibody") < hits("抗体"))
+        self.assertIn(607, hits("抗体"))
+        self.assertGreater(search("小鼠", category="Model organisms")["total"], 0)
+        self.assertEqual(search(offset=2804)["icons"][0]["source"], "PhyloPic")
+        self.assertEqual(search(offset=2816)["icons"][0]["id"], 2817)
+
+    def test_all_layouts_generate_resolvable_documents(self):
+        for name, layout in self.bridge.data()["templates"].items():
+            p = self.work / (name+".biofig.json")
+            result = self.bridge.canvas_create_project(p, name)
+            doc = json.loads(p.read_bytes())
+            self.assertEqual(result["count"], len(layout["items"]))
+            self.assertEqual(doc["schema"], "biofig/1")
+            self.assertEqual(doc["title"], layout["title"])
+            for n in doc["items"]:
+                if n["type"] == "asset":
+                    self.assertEqual(n["asset"]["path"], self.bridge.catalog()[n["icon_id"]]["path"])
+                    self.assertNotIn("svg", n)
+            self.assertTrue(result["attribution"])
+
+    def test_mixed_groups_move_and_recolor(self):
+        self.bridge.canvas_create_project(self.path)
+        result = self.edit(dict(op="add_icon", icon_id=607, x=50, y=60),
+                           dict(op="add_icon", icon_id=2805, x=200, y=80),
+                           dict(op="add_arrow", x1=70, y1=80, x2=155, y2=80, head="tbar"),
+                           dict(op="add_text", text="免疫", x=100, y=130),
+                           *(dict(op="add_brush", brush=k, x1=25, x2=255, y1=300, y2=300, bend=9)
+                             for k in self.bridge.BRUSHES))
+        ids = [r["id"] for r in result["items"]]
+        group = self.edit(dict(op="group", ids=ids))["items"][0]["id"]
+        moved = self.edit(dict(op="move", id=group, dx=11, dy=-7),
+                          dict(op="recolor", id=group, color="#225577"))
+        self.assertEqual([a["license"] for a in moved["attribution"]], ["CC BY 3.0", "CC0"])
+        self.assertTrue(all(a["modified"] for a in moved["attribution"]))
+        restored = self.edit(dict(op="ungroup", id=group), dict(op="remove", id=ids[1]),
+                             dict(op="recolor", id=ids[0], color="original"),
+                             dict(op="set_text", id=ids[3], text="IgG"))
+        self.assertFalse(restored["attribution"][0]["modified"])
+        self.assertEqual(restored["items"][0]["x"], 61)
+        self.assertEqual(restored["items"][1]["y1"], 73)
+        self.assertEqual(restored["items"][2]["text"], "IgG")
+        self.assertEqual(restored["items"][-1]["stroke"], "#225577")
+
+    def test_atomic_failure_and_no_clobber(self):
+        result = self.bridge.canvas_create_project(self.path, "adaptive_immune")
+        original = self.path.read_bytes()
+        with self.assertRaises(FileExistsError):
+            self.bridge.canvas_create_project(self.path)
+        for bad in (dict(op="add_icon", icon_id=2818, x=0, y=0),
+                    dict(op="add_brush", brush="invalid"), dict(op="remove", id="missing"),
+                    dict(op="move", id=result["items"][0]["id"], dx=float("inf")),
+                    dict(op="recolor", id=result["items"][1]["id"], color="url(bad)")):
+            with self.assertRaises(ValueError):
+                self.edit(dict(op="set_title", text="partial"), bad)
+            self.assertEqual(self.path.read_bytes(), original)
+        with self.assertRaises(ValueError):
+            self.bridge.canvas_create_project(self.work / "bad.json")
+
+    def test_preserve_embedded_browser_artwork_and_read_only_inspect(self):
+        self.bridge.canvas_create_project(self.path, "membrane_signaling")
+        doc = json.loads(self.path.read_bytes())
+        asset = next(n for n in doc["items"] if n["type"] == "asset")
+        del asset["icon_id"]
+        asset["svg"] = '<svg viewBox="0 0 1 1"><rect width="1" height="1"/></svg>'
+        raw = json.dumps(doc, indent=2)
+        self.path.write_text(raw)
+        self.assertNotIn("svg", str(self.edit()["items"]))
+        self.assertEqual(raw, self.path.read_text())
+        self.edit(dict(op="move", id=asset["id"], dx=25))
+        new = json.loads(self.path.read_bytes())
+        self.assertIn(asset["svg"], [i.get("svg") for i in new["items"]])
+
+    def test_canvas_stdio_single_page(self):
+        path = str(self.path)
+        calls = [("canvas_search_icons", dict(query="抗体", limit=3)),
+                 ("canvas_create_project", dict(path=path, template="tumor_immunity")),
+                 ("canvas_edit_project", dict(path=path, ops=[dict(op="add_text", x=40, y=50, text="R1")])),
+                 ("canvas_edit_project", dict(path=path))]
+        reqs = [dict(method="tools/list", params={})] + [
+            dict(method="tools/call", params=dict(name=n, arguments=a)) for n, a in calls]
+        payload = "".join(json.dumps(dict(r, jsonrpc="2.0", id=i))+"\n" for i, r in enumerate(reqs))
+        proc = subprocess.run([sys.executable, "-m", "fig_audit.mcp_server"],
+                              text=True, input=payload, capture_output=True, check=True)
+        page, *out = [json.loads(line)["result"] for line in proc.stdout.splitlines()]
+        self.assertEqual([t["name"] for t in page["tools"]], TOOLS)
+        self.assertEqual(len(page["tools"]), 12)
+        self.assertNotIn("nextCursor", page)
+        self.assertTrue(all(not r["isError"] for r in out))
+        found, created, edited, inspected = [json.loads(r["content"][0]["text"]) for r in out]
+        self.assertEqual(len(found["icons"]), 3)
+        self.assertEqual(created["count"]+1, edited["count"])
+        self.assertEqual(inspected, edited)

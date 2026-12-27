@@ -1,12 +1,39 @@
-# fig-audit · Scientific Figure Studio & Compliance Engine
+# fig-audit · BioFigure Studio & Compliance Engine
 
-**Stage 3 · Stateful editing / 可追溯绘图** — [MCP setup](docs/MCP_SETUP.md) · [Agent skill](skills/biofig-studio/SKILL.md) · [Local UI](#local-web-ui--本地网页)
+[Open BioFigure Studio / 打开网页版](https://1651195706.github.io/fig-audit/) · [Icon sources](docs/ICON_SOURCES.md) · [MCP setup](docs/MCP_SETUP.md) · [Agent skill](skills/biofig-studio/SKILL.md)
 
-Build editable vector diagrams, assemble journal plates and check provenance before submission. The CLI, local Studio and nine MCP tools share a Python renderer. Work offline with the standard library. AI agents can drive the editing loop through stdio. The project includes no model or remote inference.
+Build editable scientific illustrations in the browser, hand the project to an agent for structured edits, then check attribution, license records and revision changes before submission. The browser canvas requires no account or installation. The Python auditor and 12 stdio MCP tools run locally with the standard library.
 
-从可编辑矢量图、期刊拼版到投稿核对，命令行、本机工作台与九个 MCP 工具共用同一套渲染和检查逻辑。智能体可通过 stdio 驱动绘图，程序本身不调用模型或远程服务。
+在浏览器里拖拽绘图，用 `.biofig.json` 在人和智能体之间交接可编辑工程，投稿前再检查图源、授权材料和修订差异。网页无需安装或注册。Python 审计与 12 个 MCP 工具在本地运行。
 
-## Studio quick start / 会话示例
+## Browser canvas / 网页画布
+
+| Feature / 功能 | What you can do / 用法 |
+| --- | --- |
+| **2,817 open scientific icons** | Switch between 2,804 Bioicons and 13 CC0 PhyloPic illustrations. Search in Chinese or English. Check the exact license and creator in Attribution. / 在两个图库间切换，中英文检索，按素材核对许可和署名。 |
+| **5 editable templates** | Choose Adaptive Immune Response, Membrane Receptor Signaling, Virus Entry & Replication, Preclinical In Vivo Study or Tumor Microenvironment. Each card replaces the canvas in one undoable step. / 从模板开始，逐个调整图标、箭头、文字与画笔，支持撤销。 |
+| **4 biological brushes** | Draw a lipid bilayer, DNA, RNA or vessel. Drag the midpoint to bend. Remap SVG hues while retaining HSL lightness. / 拖动控制点改变曲率，调节间距和粗细，智能换色保留明暗。 |
+| **Export / 导出** | Save an editable offline SVG, 300/600 DPI PNG or a reusable `.biofig.json` project. Copy bilingual credits and verify changes and license obligations before publishing. / 导出可编辑矢量图、位图或工程，复制双语署名并人工核对。 |
+
+To preview the checkout before publishing, run the following command and open [localhost](http://127.0.0.1:8766/) in a browser. Stop with Ctrl+C.
+
+```sh
+python3 -m http.server 8766 --bind 127.0.0.1 --directory docs
+```
+
+The browser requests catalog SVGs from the hosts in the [source notes](docs/ICON_SOURCES.md). Files you open stay in the browser. The latest draft is stored in this site's localStorage on this device. Choose **Restore draft** after refreshing. Storage limits, private browsing and clearing site data can prevent recovery. Save a project file for durable storage. Templates are illustrative starting points. Verify mechanisms and study details with the authors.
+
+网页按需联网载入图标，打开的工程与本地文件不上传。刷新后点击**恢复上次草稿**。本机浏览器只存最近一份草稿，隐私模式、空间限制或清理网站数据可能影响恢复，请另存工程。模板是示意图，请按研究实际核对机制与实验设计。
+
+### Agent handoff / 智能体交接
+
+1. Search with `canvas_search_icons` and create a fresh file with `canvas_create_project`. The bridge uses local metadata and writes indexed references. / 搜索图标并创建工程，首次打开引用的图标时需要联网。
+2. In the web canvas use **Export → Open .biofig.json**. Edit and save with **Export → Save .biofig.json** to embed loaded SVGs. / 在导出菜单打开工程，编辑后另存以嵌入图形。
+3. Pass the saved path to `canvas_edit_project` without operations to inspect IDs and attribution. Send a batch of edits to the same tool. Reopen the updated file to review. / 先检查图层与署名，再批量编辑并重新打开。示例见 [Agent skill](skills/biofig-studio/SKILL.md)。
+
+The Python `studio_*` tools below use a separate procedural scene format. Use `canvas_*` for browser projects. For a first-submission audit, export the SVG and review the manifest and any supporting records with `preflight`.
+
+## Headless Studio / 无界面会话示例
 
 Use a fresh project directory for each study. Run from the checkout with Python 3.9+ on macOS or Linux. The following shell session uses only Python and local files.
 
@@ -57,7 +84,7 @@ PYTHONPATH=src python3 -m fig_audit compose --scene examples/showcase_pathway.js
 
 **不提供法律意见、授权批准或发表保证，不鉴定 AI。** 只检查自行申报的信息、文件结构和凭证指纹，无法确定图像真实来源、解读 PDF 内条款或判定是否允许发表。
 
-## Run locally / 本地运行
+## Run the local auditor / 本地运行审计工具
 
 Python 3.9+ standard library, no installation, external network, icon downloads or external services. Start in the project root. / 在项目根目录运行，仅需 Python 3.9+ 标准库，无需安装或联网。
 

@@ -24,7 +24,8 @@ with zipfile.ZipFile(wheel) as archive:
     version = meta["Version"]
     assert meta["Name"] == "fig-audit" and meta["License-Expression"] == "MIT"
     assert meta["Requires-Python"] == ">=3.9" and not meta.get_all("Requires-Dist")
-    assert all((n in modules or n.startswith(prefix)) and private not in data for n, data in files.items())
+    assert files["fig_audit/canvas.json.gz"] == Path("src/fig_audit/canvas.json.gz").read_bytes()
+    assert all((n in modules or n == "fig_audit/canvas.json.gz" or n.startswith(prefix)) and private not in data for n, data in files.items())
     records = list(csv.reader(io.StringIO(files[prefix + "RECORD"].decode())))
     assert {row[0] for row in records} == set(files)
     for name, digest, size in records:
@@ -56,5 +57,5 @@ with tempfile.TemporaryDirectory(dir="dist") as cwd:
                   for i, m in enumerate(("initialize", "tools/list")))
     info, tools = map(json.loads, run("fig-audit-mcp", request=rpc).splitlines())
     assert info["result"]["serverInfo"]["version"] == version
-    assert len(tools["result"]["tools"]) == 9
+    assert len(tools["result"]["tools"]) == 12
     print("Installed CLI and MCP OK", version)

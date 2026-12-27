@@ -1,0 +1,120 @@
+{
+  "adaptive_immune": {
+    "title": "Adaptive Immune Response", "zh": "适应性免疫应答",
+    "items": [
+      {"type": "text", "x": 640, "y": 66, "text": "Adaptive Immune Response", "fs": 47, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 640, "y": 122, "text": "From antigen presentation to antibody production", "fs": 24, "fill": "#526c82", "bold": false},
+      {"type": "asset", "icon_id": 555, "x": 175, "y": 333, "w": 185, "h": 185, "r": 0},
+      {"type": "text", "x": 175, "y": 488, "text": "Dendritic cell", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 175, "y": 538, "text": "Antigen presentation", "fs": 22, "fill": "#526c82", "bold": false},
+      {"type": "arrow", "x1": 286, "y1": 333, "x2": 374, "y2": 333, "bend": 0, "stroke": "#395875", "head": "arrow", "dash": false},
+      {"type": "asset", "icon_id": 674, "x": 485, "y": 333, "w": 155, "h": 155, "r": 0, "tint": "#099989"},
+      {"type": "text", "x": 485, "y": 488, "text": "Helper T cell", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 485, "y": 538, "text": "T cell help", "fs": 22, "fill": "#526c82", "bold": false},
+      {"type": "arrow", "x1": 596, "y1": 333, "x2": 684, "y2": 333, "bend": 0, "stroke": "#395875", "head": "arrow", "dash": false},
+      {"type": "asset", "icon_id": 545, "x": 795, "y": 333, "w": 160, "h": 160, "r": 0, "tint": "#8655c7"},
+      {"type": "text", "x": 795, "y": 488, "text": "B cell", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 795, "y": 538, "text": "Clonal expansion", "fs": 22, "fill": "#526c82", "bold": false},
+      {"type": "arrow", "x1": 906, "y1": 333, "x2": 994, "y2": 333, "bend": 0, "stroke": "#395875", "head": "arrow", "dash": false},
+      {"type": "asset", "icon_id": 607, "x": 1105, "y": 333, "w": 165, "h": 165, "r": 0, "tint": "#e76451"},
+      {"type": "text", "x": 1105, "y": 488, "text": "Antibody", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 1105, "y": 538, "text": "Plasma cell secretion", "fs": 22, "fill": "#526c82", "bold": false},
+      {"type": "text", "x": 640, "y": 646, "text": "Humoral immunity   /   Simplified sequence", "fs": 21, "fill": "#526c82", "bold": false}
+    ]
+  },
+  "membrane_signaling": {
+    "title": "Membrane Receptor Signaling", "zh": "膜受体信号通路",
+    "items": [
+      {"type": "text", "x": 640, "y": 66, "text": "Membrane Receptor Signaling", "fs": 47, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 640, "y": 122, "text": "Receptor engagement and downstream signaling", "fs": 24, "fill": "#526c82", "bold": false},
+      {"type": "bilayer_brush", "x1": 58, "y1": 350, "x2": 1222, "y2": 350, "bend": -53, "stroke": "#3989b0", "thickness": 57, "period": 16},
+      {"type": "text", "x": 409, "y": 187, "text": "Agonist antibody", "fs": 24, "fill": "#e76451", "bold": true},
+      {"type": "asset", "icon_id": 2763, "x": 232, "y": 295, "w": 161, "h": 161, "r": -7, "tint": "#099989"},
+      {"type": "asset", "icon_id": 607, "x": 224, "y": 195, "w": 94, "h": 94, "r": 173, "tint": "#e76451"},
+      {"type": "text", "x": 416, "y": 241, "text": "Surface receptor", "fs": 23, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 1043, "y": 244, "text": "Extracellular space", "fs": 23, "fill": "#526c82", "bold": false},
+      {"type": "arrow", "x1": 245, "y1": 389, "x2": 375, "y2": 506, "bend": 28, "stroke": "#395875", "head": "arrow", "dash": false},
+      {"type": "asset", "icon_id": 1432, "x": 448, "y": 515, "w": 105, "h": 105, "r": 0, "tint": "#2762be"},
+      {"type": "arrow", "x1": 526, "y1": 514, "x2": 654, "y2": 514, "bend": 0, "stroke": "#395875", "head": "arrow", "dash": false},
+      {"type": "asset", "icon_id": 1456, "x": 725, "y": 515, "w": 95, "h": 95, "r": 60, "tint": "#8655c7"},
+      {"type": "arrow", "x1": 795, "y1": 514, "x2": 931, "y2": 514, "bend": 0, "stroke": "#395875", "head": "arrow", "dash": false},
+      {"type": "asset", "icon_id": 1424, "x": 1054, "y": 514, "w": 190, "h": 190, "r": 0, "tint": "#099989"},
+      {"type": "text", "x": 448, "y": 649, "text": "Kinase", "fs": 27, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 725, "y": 649, "text": "Effector", "fs": 27, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 1054, "y": 649, "text": "Nuclear response", "fs": 27, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 149, "y": 514, "text": "Cytoplasm", "fs": 24, "fill": "#526c82", "bold": false}
+    ]
+  },
+  "viral_entry": {
+    "title": "Virus Entry & Replication", "zh": "病毒入侵与复制",
+    "items": [
+      {"type": "text", "x": 640, "y": 66, "text": "Virus Entry & Replication", "fs": 47, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 640, "y": 122, "text": "Simplified RNA virus life cycle", "fs": 24, "fill": "#526c82", "bold": false},
+      {"type": "bilayer_brush", "x1": 58, "y1": 340, "x2": 1222, "y2": 340, "bend": -41, "stroke": "#3989b0", "thickness": 50, "period": 14},
+      {"type": "asset", "icon_id": 1834, "x": 190, "y": 220, "w": 130, "h": 130, "r": 0},
+      {"type": "text", "x": 379, "y": 213, "text": "Attachment", "fs": 25, "fill": "#183755", "bold": true},
+      {"type": "arrow", "x1": 190, "y1": 295, "x2": 190, "y2": 433, "bend": 0, "stroke": "#183755", "head": "arrow", "dash": true},
+      {"type": "text", "x": 191, "y": 599, "text": "RNA release", "fs": 26, "fill": "#183755", "bold": true},
+      {"type": "rna_brush", "x1": 85, "y1": 502, "x2": 297, "y2": 502, "bend": -15, "stroke": "#099989", "thickness": 36, "period": 79},
+      {"type": "arrow", "x1": 320, "y1": 498, "x2": 481, "y2": 498, "bend": 0, "stroke": "#395875", "head": "arrow", "dash": false},
+      {"type": "rna_brush", "x1": 510, "y1": 478, "x2": 725, "y2": 478, "bend": 0, "stroke": "#8655c7", "thickness": 31, "period": 68},
+      {"type": "rna_brush", "x1": 510, "y1": 522, "x2": 725, "y2": 522, "bend": 0, "stroke": "#8655c7", "thickness": 31, "period": 68},
+      {"type": "text", "x": 617, "y": 599, "text": "Genome replication", "fs": 26, "fill": "#183755", "bold": true},
+      {"type": "arrow", "x1": 750, "y1": 498, "x2": 916, "y2": 498, "bend": 0, "stroke": "#395875", "head": "arrow", "dash": false},
+      {"type": "asset", "icon_id": 1834, "x": 1023, "y": 494, "w": 136, "h": 136, "r": 0},
+      {"type": "text", "x": 1023, "y": 599, "text": "Assembly", "fs": 26, "fill": "#183755", "bold": true},
+      {"type": "arrow", "x1": 1022, "y1": 410, "x2": 1022, "y2": 235, "bend": 0, "stroke": "#183755", "head": "arrow", "dash": true},
+      {"type": "text", "x": 1022, "y": 190, "text": "Release", "fs": 26, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 640, "y": 664, "text": "Entry and exit routes vary by virus", "fs": 21, "fill": "#526c82", "bold": false}
+    ]
+  },
+  "in_vivo_study": {
+    "title": "Preclinical In Vivo Study", "zh": "动物给药与采样流程",
+    "items": [
+      {"type": "text", "x": 640, "y": 66, "text": "Preclinical In Vivo Study", "fs": 47, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 640, "y": 122, "text": "Study design   /   Dosing, sample collection and tissue analysis", "fs": 24, "fill": "#526c82", "bold": false},
+      {"type": "asset", "icon_id": 493, "x": 175, "y": 305, "w": 199, "h": 199, "r": 0},
+      {"type": "text", "x": 175, "y": 464, "text": "01", "fs": 25, "fill": "#099989", "bold": true},
+      {"type": "arrow", "x1": 220, "y1": 464, "x2": 435, "y2": 464, "bend": 0, "stroke": "#619b9a", "head": "arrow", "dash": false},
+      {"type": "text", "x": 175, "y": 541, "text": "Acclimation", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 175, "y": 589, "text": "Study cohort", "fs": 23, "fill": "#526c82", "bold": false},
+      {"type": "asset", "icon_id": 1319, "x": 485, "y": 305, "w": 198, "h": 198, "r": 0, "tint": "#2762be"},
+      {"type": "text", "x": 485, "y": 464, "text": "02", "fs": 25, "fill": "#099989", "bold": true},
+      {"type": "arrow", "x1": 530, "y1": 464, "x2": 745, "y2": 464, "bend": 0, "stroke": "#619b9a", "head": "arrow", "dash": false},
+      {"type": "text", "x": 485, "y": 541, "text": "Dosing", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 485, "y": 589, "text": "Treatment group", "fs": 23, "fill": "#526c82", "bold": false},
+      {"type": "asset", "icon_id": 1524, "x": 795, "y": 305, "w": 162, "h": 162, "r": 0, "tint": "#099989"},
+      {"type": "text", "x": 795, "y": 464, "text": "03", "fs": 25, "fill": "#099989", "bold": true},
+      {"type": "arrow", "x1": 840, "y1": 464, "x2": 1055, "y2": 464, "bend": 0, "stroke": "#619b9a", "head": "arrow", "dash": false},
+      {"type": "text", "x": 795, "y": 541, "text": "Sampling", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 795, "y": 589, "text": "Serial collection", "fs": 23, "fill": "#526c82", "bold": false},
+      {"type": "asset", "icon_id": 1190, "x": 1105, "y": 305, "w": 160, "h": 160, "r": 0, "tint": "#e76451"},
+      {"type": "text", "x": 1105, "y": 464, "text": "04", "fs": 25, "fill": "#099989", "bold": true},
+      {"type": "text", "x": 1105, "y": 541, "text": "Tissue analysis", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 1105, "y": 589, "text": "Study endpoint", "fs": 23, "fill": "#526c82", "bold": false}
+    ]
+  },
+  "tumor_immunity": {
+    "title": "Tumor Microenvironment", "zh": "肿瘤微环境与免疫调控",
+    "items": [
+      {"type": "text", "x": 640, "y": 66, "text": "Tumor Microenvironment", "fs": 47, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 640, "y": 122, "text": "Immune activation and checkpoint blockade", "fs": 24, "fill": "#526c82", "bold": false},
+      {"type": "asset", "icon_id": 555, "x": 178, "y": 380, "w": 175, "h": 175, "r": 0},
+      {"type": "asset", "icon_id": 674, "x": 616, "y": 380, "w": 175, "h": 175, "r": 0, "tint": "#099989"},
+      {"type": "asset", "icon_id": 1602, "x": 1085, "y": 380, "w": 202, "h": 202, "r": 0},
+      {"type": "text", "x": 178, "y": 544, "text": "Dendritic cell", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 616, "y": 544, "text": "Cytotoxic T cell", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "text", "x": 1085, "y": 544, "text": "Tumor cell", "fs": 29, "fill": "#183755", "bold": true},
+      {"type": "arrow", "x1": 287, "y1": 380, "x2": 504, "y2": 380, "bend": 0, "stroke": "#099989", "head": "arrow", "dash": false},
+      {"type": "text", "x": 395, "y": 341, "text": "Priming", "fs": 24, "fill": "#099989", "bold": true},
+      {"type": "arrow", "x1": 965, "y1": 372, "x2": 728, "y2": 372, "bend": 0, "stroke": "#bc4650", "head": "tbar", "dash": false},
+      {"type": "text", "x": 843, "y": 411, "text": "PD-L1 / PD-1", "fs": 22, "fill": "#bc4650", "bold": true},
+      {"type": "asset", "icon_id": 607, "x": 847, "y": 214, "w": 107, "h": 107, "r": 180, "tint": "#8655c7"},
+      {"type": "text", "x": 1025, "y": 209, "text": "Anti-PD-1", "fs": 25, "fill": "#8655c7", "bold": true},
+      {"type": "arrow", "x1": 847, "y1": 280, "x2": 847, "y2": 356, "bend": 0, "stroke": "#8655c7", "head": "tbar", "dash": false},
+      {"type": "arrow", "x1": 715, "y1": 457, "x2": 985, "y2": 457, "bend": 88, "stroke": "#099989", "head": "arrow", "dash": false},
+      {"type": "text", "x": 848, "y": 598, "text": "Cytotoxic response", "fs": 24, "fill": "#099989", "bold": true},
+      {"type": "text", "x": 640, "y": 661, "text": "Checkpoint blockade can restore T cell activity", "fs": 22, "fill": "#526c82", "bold": false}
+    ]
+  }
+}

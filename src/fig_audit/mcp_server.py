@@ -3,6 +3,7 @@ import json
 import sys
 
 from . import __version__, studio_session as studio
+from . import biofig_bridge as canvas
 from .cli import audit_revision, preflight_submission
 from .manifest import dump, init_manifest
 
@@ -52,6 +53,30 @@ add_studio("studio_history",studio.history,"snapshot(label), list current scene 
            label={"type":"string"},revision=INT,rev_a=INT,rev_b=INT)
 add_studio("studio_export_bundle",studio.export_bundle,"Write SVG, preview, manifest, credits, preflight JSON and scene inside workspace.",
            ["session_id"],out_dir=STRING)
+
+
+add_studio("canvas_search_icons", canvas.canvas_search_icons,
+           "Search Bioicons and PhyloPic metadata offline. Use result id as icon_id. Limit 1–100.",
+           [], query={"type":"string"}, category=STRING, license=STRING, limit=INT, offset=INT)
+add_studio("canvas_create_project", canvas.canvas_create_project,
+           "Create a new editable .biofig.json file. Catalog references load on first browser open.",
+           ["path"], template=dict(STRING,enum=["blank", *canvas.data()["templates"]]), title=STRING)
+CANVAS_OP = {
+    "type":"object", "required":["op"], "additionalProperties":False,
+    "properties":{
+        "op":dict(STRING,enum=list(canvas.OPS)), "id":STRING, "icon_id":INT,
+        "ids":{"type":"array","items":STRING,"minItems":2,"maxItems":1500},
+        "brush":dict(STRING,enum=list(canvas.BRUSHES)), "text":{"type":"string"},
+        "label":{"type":"string"}, "head":dict(STRING,enum=list(canvas.MARKS)),
+        "tail":dict(STRING,enum=list(canvas.MARKS)), "color":STRING, "bold":BOOL, "dash":BOOL,
+        **{k:{"type":"number"} for k in ("x","y","x1","x2","y1","y2","dx","dy","size",
+                                         "r","fs","sw","bend","thickness","period")}
+    }}
+add_studio("canvas_edit_project", canvas.canvas_edit_project,
+           "Inspect if ops omitted. Atomic edits by top-level id. Center x,y for add_icon (icon_id,size) "
+           "or add_text (text,fs). Endpoints x1,y1,x2,y2 for add_brush (brush) or add_arrow. "
+           "Move by dx,dy. Group ids. Colors #RRGGBB or original for icons. Returns summary and credits.",
+           ["path"], ops={"type":"array","minItems":0,"maxItems":1000,"items":CANVAS_OP})
 
 
 def valid(value,schema):

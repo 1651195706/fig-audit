@@ -74,7 +74,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m fig_audit.mcp_server <<'RPC'
 RPC
 ```
 
-Expect three replies. Tool results are JSON strings in `result.content[0].text`. Check `isError` and JSON-RPC errors. The nine tools are `init_manifest`, `audit_revision`, `preflight_submission`, `studio_catalog`, `studio_create_session`, `studio_edit_scene`, `studio_lint_scene`, `studio_history` and `studio_export_bundle`. A module import error usually means `PYTHONPATH` does not point at the folder containing `fig_audit`.
+Expect three replies. Tool results are JSON strings in `result.content[0].text`. Check `isError` and JSON-RPC errors. The twelve tools are `init_manifest`, `audit_revision`, `preflight_submission`, `studio_catalog`, `studio_create_session`, `studio_edit_scene`, `studio_lint_scene`, `studio_history`, `studio_export_bundle`, `canvas_search_icons`, `canvas_create_project` and `canvas_edit_project`. A module import error usually means `PYTHONPATH` does not point at the folder containing `fig_audit`.
 
 Use [biofig-studio](../skills/biofig-studio/SKILL.md) as a local skill. Mount the entire `skills/biofig-studio` directory in a supported project skills location such as `.agents/skills/biofig-studio` for Codex, `.claude/skills/biofig-studio` for Claude Code or `.agent/skills/biofig-studio` for Antigravity. Where a client only supports MCP, supply the Markdown as instructions separately. Mounting the skill does not configure the server.
 

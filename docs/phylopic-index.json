@@ -1,0 +1,98 @@
+{
+  "source": "PhyloPic",
+  "build": 564,
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "icons": [
+    {
+      "name": "Mus musculus",
+      "keywords": "mouse 小鼠",
+      "author": "Cagri CEVRIM",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/36dc0476-ae7d-49ed-85c4-220139930bfc/vector.svg"
+    },
+    {
+      "name": "Mus musculus",
+      "keywords": "mouse 小鼠",
+      "author": "Ben Murrell",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/fe09db98-924b-4ad4-bcfc-2b660732ff9d/vector.svg"
+    },
+    {
+      "name": "Rattus norvegicus",
+      "keywords": "rat 大鼠",
+      "author": "Arcadia Science",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/6b8ecf3f-a5c2-4ca4-adbc-1c7280c380d4/vector.svg"
+    },
+    {
+      "name": "Rattus norvegicus",
+      "keywords": "rat 大鼠",
+      "author": "Mozillian",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/43bb7956-1630-4ef4-928e-f129c5722f20/vector.svg"
+    },
+    {
+      "name": "Oryctolagus cuniculus",
+      "keywords": "rabbit 兔",
+      "author": "Ferran Sayol",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/ad7d2a9d-ef0d-46f2-895d-7c67bb8e6355/vector.svg"
+    },
+    {
+      "name": "Oryctolagus cuniculus",
+      "keywords": "rabbit 兔",
+      "author": "Anthony Caravaggi",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/d71fcd12-90f6-40c4-b918-0dac0ba3e809/vector.svg"
+    },
+    {
+      "name": "Danio rerio",
+      "keywords": "zebrafish 斑马鱼",
+      "author": "Arcadia Science",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/587ac038-c69e-4f3e-a7a8-8bb0e538fa5b/vector.svg"
+    },
+    {
+      "name": "Danio rerio",
+      "keywords": "zebrafish 斑马鱼",
+      "author": "Olivia Fitch",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/90ab7ff7-3554-4840-bf42-57c6379d1700/vector.svg"
+    },
+    {
+      "name": "Xenopus laevis",
+      "keywords": "frog 非洲爪蟾",
+      "author": "Andy Wilson",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/ece07f70-61bc-47e2-afb3-3aa6965f414f/vector.svg"
+    },
+    {
+      "name": "Xenopus laevis",
+      "keywords": "frog 非洲爪蟾",
+      "author": "Andreas Hejnol",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/f5da128a-480f-4bb9-a3b7-83d891983f6b/vector.svg"
+    },
+    {
+      "name": "Sophophora melanogaster",
+      "keywords": "Drosophila fruit fly 果蝇",
+      "author": "Kamil S. Jaron",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/b5160ba3-ad86-4123-92a7-1c55122f4a6c/vector.svg"
+    },
+    {
+      "name": "Sophophora melanogaster",
+      "keywords": "Drosophila fruit fly 果蝇",
+      "author": "Arcadia Science",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/ad12a5fb-11ef-41e8-abeb-32f5a933bf0f/vector.svg"
+    },
+    {
+      "name": "Escherichia coli",
+      "keywords": "E. coli 大肠杆菌",
+      "author": "Arcadia Science",
+      "license": "cc-0",
+      "url": "https://images.phylopic.org/images/27d35deb-98bb-4833-8121-8750f35cd09b/vector.svg"
+    }
+  ]
+}
