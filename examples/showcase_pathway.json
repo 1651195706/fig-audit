@@ -1,0 +1,49 @@
+{
+  "canvas": {
+    "width": 1400, "height": 940, "unit": "px", "theme": "nature_crisp",
+    "title": "Membrane signaling and RNA delivery",
+    "background": "#ffffff"
+  },
+  "layers": ["background", "compartments", "molecules", "connectors", "annotations"],
+  "nodes": [
+    {"id":"heading","component":"label_box","x":250,"y":12,"width":900,"height":60,"label":"Membrane signaling and RNA delivery","style_overrides":{"font_size":34,"fill":"none"}},
+    {"id":"outside","component":"label_box","layer":"background","x":28,"y":89,"width":1344,"height":211,"style_overrides":{"fill":"#edf5f8","radius":24}},
+    {"id":"inside","component":"label_box","layer":"background","x":28,"y":300,"width":1344,"height":545,"style_overrides":{"fill":"#f5f8f6","radius":24}},
+    {"id":"route-a","component":"label_box","x":73,"y":103,"width":308,"height":37,"label":"A    /    RECEPTOR SIGNALING","style_overrides":{"font_size":15,"fill":"#23485e","ink":"#ffffff"}},
+    {"id":"route-b","component":"label_box","x":995,"y":103,"width":312,"height":37,"label":"B    /    CYTOSOLIC DELIVERY","style_overrides":{"font_size":15,"fill":"#206c64","ink":"#ffffff"}},
+    {"id":"membrane","component":"phospholipid_bilayer","layer":"compartments","x":40,"y":269,"width":1320,"height":62,"style_overrides":{"curvature":0,"primary":"#79b7b3","secondary":"#95b5c5","line":"#487785"}},
+    {"id":"exterior","component":"label_box","x":45,"y":234,"width":177,"height":34,"label":"Extracellular space","style_overrides":{"fill":"none","ink":"#466978","font_size":15}},
+    {"id":"cytosol","component":"label_box","x":45,"y":343,"width":98,"height":34,"label":"Cytosol","style_overrides":{"fill":"none","ink":"#466978","font_size":15}},
+    {"id":"drug","component":"small_molecule","x":152,"y":154,"width":52,"height":50,"label":"Antagonist","style_overrides":{"font_size":15}},
+    {"id":"receptor","component":"gpcr","x":331,"y":214,"width":118,"height":172},
+    {"id":"gpcr-text","component":"label_box","x":328,"y":166,"width":124,"height":38,"label":"GPCR","style_overrides":{"font_size":19,"fill":"none"}},
+    {"id":"rtk","component":"rtk_dimer","x":676,"y":189,"width":150,"height":222},
+    {"id":"rtk-text","component":"label_box","x":664,"y":145,"width":174,"height":38,"label":"RTK dimer","style_overrides":{"font_size":19,"fill":"none"}},
+    {"id":"phospho","component":"badge","x":784,"y":365,"width":36,"height":36,"label":"P","style_overrides":{"font_size":19}},
+    {"id":"switch","component":"protein_blob","x":338,"y":461,"width":104,"height":85,"label":"G protein","sublabel":"G_{α} · GTP"},
+    {"id":"kinase","component":"enzyme","x":688,"y":459,"width":126,"height":99,"label":"Kinase cascade","style_overrides":{"primary":"#7897ce"}},
+    {"id":"feedback","component":"label_box","x":111,"y":482,"width":144,"height":45,"label":"Regulator","style_overrides":{"fill":"#fbe7dd","ink":"#923d2a"}},
+    {"id":"nuclear","component":"nucleus","layer":"compartments","x":470,"y":636,"width":208,"height":147,"label":"Nuclear response"},
+    {"id":"carrier","component":"lnp","x":1025,"y":153,"width":100,"height":100},
+    {"id":"lnp-text","component":"label_box","x":1130,"y":165,"width":201,"height":68,"label":"Lipid nanoparticle","sublabel":"mRNA cargo","style_overrides":{"font_size":17,"fill":"none"}},
+    {"id":"sorting","component":"endosome","x":1026,"y":383,"width":98,"height":98},
+    {"id":"endosome-text","component":"label_box","x":1147,"y":407,"width":154,"height":43,"label":"Endosome","style_overrides":{"fill":"none"}},
+    {"id":"transcript","component":"mrna_strand","x":968,"y":562,"width":214,"height":60},
+    {"id":"rna-text","component":"label_box","x":1184,"y":566,"width":113,"height":50,"label":"mRNA","style_overrides":{"fill":"none"}},
+    {"id":"translation","component":"ribosome","x":1017,"y":692,"width":116,"height":91,"label":"Ribosome"},
+    {"id":"product","component":"protein_blob","x":1230,"y":702,"width":88,"height":72,"label":"Protein","style_overrides":{"primary":"#df8655"}},
+    {"id":"footnote","component":"label_box","x":190,"y":864,"width":1020,"height":48,"label":"Solid arrow   /   activation or output      •      T-bar   /   inhibition      •      Dashed arrow   /   transport","style_overrides":{"font_size":16,"fill":"none","ink":"#435d6b"}}
+  ],
+  "edges": [
+    {"id":"antagonism","from_node":"drug:right","to_node":"receptor:ligand","style":"inhibition","curve":-21},
+    {"id":"coupling","from_node":"receptor:bottom","to_node":"switch:top","style":"activation"},
+    {"id":"regulation","from_node":"feedback","to_node":"switch","style":"inhibition"},
+    {"id":"cascade","from_node":"switch:right","to_node":"kinase:left","style":"activation","label":"Signaling"},
+    {"id":"recruitment","from_node":"rtk:bottom","to_node":"kinase:top","style":"activation"},
+    {"id":"response","from_node":"kinase:right","to_node":"nuclear:right","style":"catalysis","curve":-110},
+    {"id":"uptake","from_node":"carrier:bottom","to_node":"sorting:top","style":"translocation","label":"Uptake"},
+    {"id":"escape","from_node":"sorting:bottom","to_node":"transcript:top","style":"translocation","label":"Release"},
+    {"id":"engagement","from_node":"transcript:bottom","to_node":"translation:top","style":"binding"},
+    {"id":"output","from_node":"translation:right","to_node":"product:left","style":"activation"}
+  ]
+}

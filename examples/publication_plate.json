@@ -1,0 +1,21 @@
+{
+  "title": "Biopharma workflows and dose–response comparison",
+  "figure_id": "Figure 1",
+  "preset": "nature_double",
+  "theme": "nature_crisp",
+  "rows": 4, "cols": 2, "gap": 15, "margin": 9,
+  "height_mm": 220,
+  "manuscript": {"revision_label":"R0","target_journal":""},
+  "panels": [
+    {"source_type":"template","template":"adc_mechanism","row":0,"col":0,
+     "caption":"Tumor targeting","params":{"bilingual":true}},
+    {"source_type":"template","template":"lnp_mrna_delivery","row":0,"col":1,
+     "caption":"Cytosolic delivery","params":{"bilingual":true}},
+    {"source_type":"template","template":"animal_dosing_timeline","row":1,"col":0,
+     "col_span":2,"caption":"Study design","params":{"bilingual":true,"compact":true,"title":"In vivo study timeline"} },
+    {"source_type":"svg","file_path":"curve_diff_ic50.svg","row":2,"col":0,"col_span":2,"row_span":2,
+     "caption":"Dose–response comparison","source_tool":"curve-diff",
+     "provenance":{"name":"IC50 comparison","source":"curve-diff / ic50_out/curves.svg",
+                   "author":"","url":"","license":"","modified":false}}
+  ]
+}

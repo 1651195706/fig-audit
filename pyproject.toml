@@ -1,0 +1,50 @@
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "fig-audit"
+version = "0.3.0"
+description = "Compose scientific SVG figures, compare revisions and preflight provenance and licenses offline."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "ARTWORK.md"]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["scientific-figures", "biopharma", "svg", "biorender", "provenance", "cc0", "preflight", "mcp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Environment :: Console",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+
+[project.scripts]
+fig-audit = "fig_audit.cli:main"
+fig-audit-mcp = "fig_audit.mcp_server:main"
+
+[project.urls]
+Repository = "https://github.com/1651195706/fig-audit"
+Issues = "https://github.com/1651195706/fig-audit/issues"
+Documentation = "https://github.com/1651195706/fig-audit#readme"
+
+[tool.uv.build-backend]
+source-include = [
+    "tests/*.py",
+    "docs/MCP_SETUP.md",
+    "docs/SCENES.md",
+    "docs/STAGE2.md",
+    "skills/biofig-studio/SKILL.md",
+    "examples/showcase_pathway.json",
+    "examples/showcase_pathway.svg",
+    "examples/showcase_manifest.json",
+    "CONTRIBUTING.md",
+]
+source-exclude = ["examples/preflight/**", "**/__pycache__/**"]
